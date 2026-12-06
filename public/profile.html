@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile — Strike Mart</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff7a30" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#ff7a30"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="#ff7a30" stroke-width="1.6"/></svg>
+      <span class="word">STRIKE<span> MART</span></span>
+    </a>
+    <button class="mobile-toggle icon-btn" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="market.html">Marketplace</a>
+      <a href="market.html#auctions">Auctions</a>
+      <a href="sell.html">Sell</a>
+      <a href="chat.html">Chat</a>
+    </div>
+    <div class="nav-right">
+      <span data-nav-auth></span>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap profile-layout">
+  <aside>
+    <div class="profile-card clip-sm">
+      <div class="av-lg" id="profAvatar" style="background:var(--blue);"></div>
+      <h3 style="font-size:16px;" id="profName">Not signed in</h3>
+      <div class="lvl" id="profSub"><a href="/auth/steam" style="color:var(--blue)">Sign in with Steam</a></div>
+      <div class="bar"><i></i></div>
+      <a href="sell.html" class="btn btn-outline btn-block btn-sm">Upgrade to Business Account</a>
+      <div class="rating-grid">
+        <div class="r"><b>0%</b><span>Successful delivery</span></div>
+        <div class="r"><b>0</b><span>Followers</span></div>
+        <div class="r"><b>0%</b><span>Positive (90d)</span></div>
+        <div class="r"><b>0</b><span>Following</span></div>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <a href="profile.html" class="active">Dashboard</a>
+      <a href="#">Transaction History</a>
+      <a href="security.html">Security</a>
+      <a href="#">Settings</a>
+      <a href="#">Sign Out</a>
+    </nav>
+  </aside>
+
+  <div>
+    <div class="section-head" style="margin-bottom:16px;">
+      <div><span class="kicker">MY LISTINGS</span><h2 style="font-size:20px;">Ad listings</h2></div>
+    </div>
+    <div class="tabs-row">
+      <div class="tab-btn active" data-tab="active">Active <span style="color:var(--text-faint)">(3)</span></div>
+      <div class="tab-btn" data-tab="hold">On Hold <span style="color:var(--text-faint)">(1)</span></div>
+      <div class="tab-btn" data-tab="done">Completed <span style="color:var(--text-faint)">(6)</span></div>
+    </div>
+    <table class="listings-table">
+      <thead>
+        <tr><th>Item</th><th>Type</th><th>Price</th><th>Status</th><th>Listed</th><th></th></tr>
+      </thead>
+      <tbody id="listingsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Strike Mart. Not affiliated with Valve Corp or Steam.</span>
+      <span class="pay-note">Prototype build · mock data only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const me = await checkAuth();
+  if(me && me.loggedIn){
+    document.getElementById('profName').textContent = me.name;
+    document.getElementById('profSub').textContent = 'Signed in via Steam';
+    if(me.avatar){
+      document.getElementById('profAvatar').style.background = `url(${me.avatar}) center/cover`;
+    }
+  }
+
+  // Real listings this user has published (if signed in), shown as "Active".
+  let mine = [];
+  if(me && me.loggedIn){
+    try{
+      const r = await fetch('/api/listings/mine');
+      if(r.ok){
+        const data = await r.json();
+        mine = (data.listings || []).map(l => ({
+          item: {
+            id: 'live-' + l.id, weapon: l.weapon, name: l.name, iconUrl: l.iconUrl,
+            rarity: normalizeRarity(l.rarity), exterior: l.exterior, stattrak: l.stattrak,
+            auction: l.mode === 'auction', price: l.price, bid: l.startingBid || l.price,
+          },
+          type: l.mode === 'auction' ? 'Auction' : 'Buy Now',
+          status:'status-active', label:'Active', date:new Date(l.createdAt).toLocaleDateString(),
+        }));
+      }
+    } catch(err){ /* server not running — just show demo rows */ }
+  }
+
+  const rows = {
+    active: mine.concat([
+      { item: ITEMS[0], type:'Buy Now', status:'status-active', label:'Active', date:'2 days ago' },
+      { item: ITEMS[1], type:'Auction', status:'status-active', label:'Active', date:'6 hours ago' },
+    ]),
+    hold: [
+      { item: ITEMS[5], type:'Buy Now', status:'status-hold', label:'On Hold', date:'3 days ago' },
+    ],
+    done: [
+      { item: ITEMS[6], type:'Buy Now', status:'status-done', label:'Sold', date:'Oct 16' },
+      { item: ITEMS[7], type:'Auction', status:'status-done', label:'Sold', date:'Oct 9' },
+    ],
+  };
+  const body = document.getElementById('listingsBody');
+  function render(tab){
+    body.innerHTML = rows[tab].map(r=>`
+      <tr>
+        <td><div class="row-item">${renderThumb(r.item)}<span>${r.item.weapon || ''} | ${r.item.name}</span></div></td>
+        <td>${r.type}</td>
+        <td>${fmt(r.item.auction ? r.item.bid : r.item.price)}</td>
+        <td><span class="status-tag ${r.status}">${r.label}</span></td>
+        <td style="color:var(--text-faint)">${r.date}</td>
+        <td>${r.item.id.startsWith('live-') ? '' : `<a href="item.html?id=${r.item.id}" style="color:var(--blue); font-size:12.5px;">View</a>`}</td>
+      </tr>`).join('');
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.tab);
+    });
+  });
+  render('active');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Item — Strike Mart</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff7a30" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#ff7a30"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="#ff7a30" stroke-width="1.6"/></svg>
+      <span class="word">STRIKE<span> MART</span></span>
+    </a>
+    <button class="mobile-toggle icon-btn" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="market.html" class="active">Marketplace</a>
+      <a href="market.html#auctions">Auctions</a>
+      <a href="sell.html">Sell</a>
+      <a href="chat.html">Chat</a>
+    </div>
+    <div class="nav-right">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search skins, cases, knives…">
+      </div>
+      <span data-nav-auth>
+        <a href="/auth/steam" class="btn btn-steam">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path fill="#66c0f4" d="M12 2C6.6 2 2.2 6.1 1.7 11.3l5.6 2.3a2.9 2.9 0 0 1 1.7-.5l2.5-3.6v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.5 2.5a2.9 2.9 0 0 1-5.7.7l-4-1.6C3.4 19 7.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2Z"/></svg>
+          Sign in with Steam
+        </a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="market.html">Marketplace</a> / <span id="crumbName">Item</span></div>
+  </div>
+</div>
+
+<div class="wrap item-detail">
+  <div>
+    <div class="item-viewer clip">
+      <span class="rarity-edge-top" id="viewerEdge"></span>
+      <div class="big-thumb" id="bigThumb"></div>
+    </div>
+    <div class="spec-row" style="margin-top:18px;" id="specRow"></div>
+    <div class="seller-card clip-sm">
+      <div class="av" style="background:var(--blue);"></div>
+      <div class="info">
+        <b>kzee197</b>
+        <span class="stars">★★★★★</span> <span style="color:var(--text-faint);font-size:11.5px;">128 trades · 100% positive</span>
+      </div>
+      <a href="chat.html" class="btn btn-ghost btn-sm">Message seller</a>
+    </div>
+  </div>
+
+  <div class="item-detail-info">
+    <div class="rarity-label" id="rarityLabel">Covert</div>
+    <h1 id="itemName">Item Name</h1>
+    <div class="wep-line" id="wepLine">Weapon · Exterior</div>
+
+    <div id="buySection">
+      <div class="buy-panel clip-sm">
+        <div class="price-lg" id="buyPrice">$0.00</div>
+        <div class="price-note">Includes marketplace fee · instant delivery via Steam trade</div>
+        <div class="row-btns">
+          <button class="btn btn-primary btn-block" id="buyNowBtn">Buy Now</button>
+          <a href="chat.html" class="btn btn-outline">Offer</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="auctionSection" style="display:none;">
+      <div class="auction-panel clip-sm">
+        <div class="ah">
+          <h3 style="font-size:14px;">Auction ends in</h3>
+          <div class="countdown" id="countdown"></div>
+        </div>
+        <div class="bid-current">
+          <span class="amt" id="bidCurrentAmt">$0.00</span>
+          <span class="of">current bid · <span id="bidCount">0</span> bids</span>
+        </div>
+        <form class="bid-input-row" id="bidForm">
+          <input type="number" step="0.01" id="bidInput" placeholder="Enter bid amount">
+          <button class="btn btn-primary" type="submit">Place Bid</button>
+        </form>
+        <div class="bid-history" id="bidHistory"></div>
+      </div>
+      <a href="#" class="btn btn-outline btn-block" style="margin-bottom:16px;">Buy Now at 2.4× current bid</a>
+    </div>
+
+    <div class="item-card clip-sm" style="padding:16px;">
+      <h3 style="font-size:13.5px; margin-bottom:10px; color:var(--text-dim);">Item details</h3>
+      <div class="fee-line"><span>Float value</span><span id="floatVal" style="color:var(--text)">0.0123</span></div>
+      <div class="fee-line"><span>Pattern index</span><span style="color:var(--text)">#412</span></div>
+      <div class="fee-line"><span>Origin</span><span style="color:var(--text)">Trade-up contract</span></div>
+      <div class="fee-line"><span>Inspect</span><span style="color:var(--blue)">View in-game</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">YOU MIGHT ALSO LIKE</span><h2>Similar listings</h2></div>
+    </div>
+    <div class="grid" data-item-grid="trending"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Strike Mart. Not affiliated with Valve Corp or Steam.</span>
+      <span class="pay-note">Prototype build · mock data only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || 'i1';
+    const item = ITEMS.find(i=>i.id===id) || ITEMS[0];
+    const c = RARITY[item.rarity].color;
+
+    document.title = `${item.weapon} | ${item.name} — Strike Mart`;
+    document.getElementById('crumbName').textContent = `${item.weapon} | ${item.name}`;
+    document.getElementById('bigThumb').style.cssText = thumbGradient(item.rarity, 9);
+    document.getElementById('viewerEdge').style.background = c;
+    document.getElementById('rarityLabel').textContent = RARITY[item.rarity].label;
+    document.getElementById('rarityLabel').style.color = c;
+    document.getElementById('itemName').textContent = item.name;
+    document.getElementById('wepLine').textContent = `${item.weapon}${item.stattrak ? ' · StatTrak™' : ''} · ${item.exterior}`;
+    document.getElementById('floatVal').textContent = (Math.random()*0.4+0.01).toFixed(4);
+
+    const specs = [item.exterior, item.stattrak ? 'StatTrak™' : 'Standard', RARITY[item.rarity].label, item.type[0].toUpperCase()+item.type.slice(1)];
+    document.getElementById('specRow').innerHTML = specs.map(s=>`<span class="spec-chip">${s}</span>`).join('');
+
+    if(item.auction){
+      document.getElementById('buySection').style.display = 'none';
+      document.getElementById('auctionSection').style.display = 'block';
+      document.getElementById('bidCurrentAmt').textContent = fmt(item.bid);
+      document.getElementById('bidCount').textContent = item.bidCount;
+      const historyEl = document.getElementById('bidHistory');
+      const names = ['Ayan_trades','vexed.','Bashar Bhai','kzee197','n0ir'];
+      let last = item.bid;
+      let rows = '';
+      for(let i=0;i<5;i++){
+        rows += `<div class="bh-row"><span class="bidder"><span class="av" style="background:var(--blue);border-radius:50%;"></span>${names[i%names.length]}</span><span class="amt">${fmt(last)}</span></div>`;
+        last -= (5 + Math.random()*10);
+      }
+      historyEl.innerHTML = rows;
+      initCountdown(item.endsIn);
+      initBidding(item.bid);
+    } else {
+      document.getElementById('buyPrice').textContent = fmt(item.price);
+      document.getElementById('buyNowBtn').addEventListener('click', ()=> toast('Purchase started — confirm the Steam trade to complete.'));
+    }
+  });
+</script>
+</body>
+</html>

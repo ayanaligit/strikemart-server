@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketplace — Strike Mart</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff7a30" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#ff7a30"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="#ff7a30" stroke-width="1.6"/></svg>
+      <span class="word">STRIKE<span> MART</span></span>
+    </a>
+    <button class="mobile-toggle icon-btn" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="market.html" class="active">Marketplace</a>
+      <a href="market.html#auctions">Auctions</a>
+      <a href="sell.html">Sell</a>
+      <a href="chat.html">Chat</a>
+    </div>
+    <div class="nav-right">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search skins, cases, knives…">
+      </div>
+      <span data-nav-auth>
+        <a href="/auth/steam" class="btn btn-steam">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path fill="#66c0f4" d="M12 2C6.6 2 2.2 6.1 1.7 11.3l5.6 2.3a2.9 2.9 0 0 1 1.7-.5l2.5-3.6v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.5 2.5a2.9 2.9 0 0 1-5.7.7l-4-1.6C3.4 19 7.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2Z"/></svg>
+          Sign in with Steam
+        </a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Marketplace</div>
+    <h1>Marketplace</h1>
+  </div>
+</div>
+
+<div class="wrap layout-2col">
+  <aside class="filter-panel">
+    <div class="group">
+      <h5>LISTING TYPE</h5>
+      <div class="filter-pills" id="typePills">
+        <span class="pill active" data-type="all">All</span>
+        <span class="pill" data-type="instant">Buy Now</span>
+        <span class="pill" data-type="auction">Auctions</span>
+      </div>
+    </div>
+    <div class="group">
+      <h5>PRICE (USD)</h5>
+      <div class="range-row">
+        <input type="number" placeholder="Min" id="priceMin">
+        <span style="color:var(--text-faint)">–</span>
+        <input type="number" placeholder="Max" id="priceMax">
+      </div>
+    </div>
+    <div class="group">
+      <h5>CATEGORY</h5>
+      <label class="check-row"><input type="checkbox" value="rifle" checked> Rifles</label>
+      <label class="check-row"><input type="checkbox" value="pistol" checked> Pistols</label>
+      <label class="check-row"><input type="checkbox" value="smg" checked> SMGs</label>
+      <label class="check-row"><input type="checkbox" value="knife" checked> Knives</label>
+      <label class="check-row"><input type="checkbox" value="gloves" checked> Gloves</label>
+    </div>
+    <div class="group">
+      <h5>RARITY</h5>
+      <label class="check-row"><input type="checkbox" checked> Covert</label>
+      <label class="check-row"><input type="checkbox" checked> Classified</label>
+      <label class="check-row"><input type="checkbox" checked> Restricted</label>
+      <label class="check-row"><input type="checkbox" checked> Extraordinary</label>
+    </div>
+    <div class="group">
+      <label class="check-row"><input type="checkbox" id="stCheck"> StatTrak™ only</label>
+    </div>
+  </aside>
+
+  <div>
+    <div class="toolbar">
+      <span class="count" id="resultCount">16 results</span>
+      <select class="select" id="sortSelect">
+        <option>Sort: Trending</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest listed</option>
+      </select>
+    </div>
+    <div class="grid" id="marketGrid"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Strike Mart. Not affiliated with Valve Corp or Steam.</span>
+      <span class="pay-note">Prototype build · mock data only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async ()=>{
+    await checkAuth();
+    const liveListings = await fetchLiveListings();
+    const grid = document.getElementById('marketGrid');
+    const countEl = document.getElementById('resultCount');
+    const sortSelect = document.getElementById('sortSelect');
+    const stCheck = document.getElementById('stCheck');
+    let typeFilter = 'all';
+
+    function apply(){
+      let items = liveListings.concat(ITEMS);
+      if(typeFilter === 'instant') items = items.filter(i=>!i.auction);
+      if(typeFilter === 'auction') items = items.filter(i=>i.auction);
+      if(stCheck.checked) items = items.filter(i=>i.stattrak);
+      if(sortSelect.value === 'Price: Low to High') items.sort((a,b)=>(a.auction?a.bid:a.price)-(b.auction?b.bid:b.price));
+      if(sortSelect.value === 'Price: High to Low') items.sort((a,b)=>(b.auction?b.bid:b.price)-(a.auction?a.bid:a.price));
+      mountGrid(grid, items);
+      countEl.textContent = items.length + ' results';
+    }
+
+    document.getElementById('typePills').addEventListener('click', (e)=>{
+      const p = e.target.closest('.pill');
+      if(!p) return;
+      typeFilter = p.dataset.type;
+      apply();
+    });
+    sortSelect.addEventListener('change', apply);
+    stCheck.addEventListener('change', apply);
+
+    apply();
+
+    if(location.hash === '#auctions'){
+      document.querySelector('[data-type="auction"]').click();
+    }
+  });
+</script>
+</body>
+</html>

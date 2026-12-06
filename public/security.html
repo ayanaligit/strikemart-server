@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security — Strike Mart</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff7a30" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#ff7a30"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="#ff7a30" stroke-width="1.6"/></svg>
+      <span class="word">STRIKE<span> MART</span></span>
+    </a>
+    <button class="mobile-toggle icon-btn" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="market.html">Marketplace</a>
+      <a href="market.html#auctions">Auctions</a>
+      <a href="sell.html">Sell</a>
+      <a href="chat.html">Chat</a>
+    </div>
+    <div class="nav-right">
+      <span data-nav-auth></span>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap settings-layout">
+  <aside>
+    <div class="profile-card clip-sm" style="text-align:center; padding:26px 20px;">
+      <div class="av-lg" id="profAvatar" style="background:var(--blue);"></div>
+      <div style="font-size:13px; font-weight:600; margin-bottom:2px;" id="profName">Not signed in</div>
+      <div style="font-size:12px; color:var(--text-faint); margin-bottom:12px;" id="profSub">—</div>
+      <a href="/auth/steam" class="btn btn-outline btn-sm">Switch Steam Account</a>
+      <form action="/auth/logout" method="post" style="margin-top:8px;">
+        <button type="submit" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </form>
+    </div>
+    <nav class="side-nav">
+      <a href="profile.html">Dashboard</a>
+      <a href="#">Transaction History</a>
+      <a href="security.html" class="active">Security</a>
+      <a href="#">Settings</a>
+      <a href="#">Sign Out</a>
+    </nav>
+  </aside>
+
+  <div>
+    <div class="settings-panel clip-sm">
+      <h3>Active sessions</h3>
+      <div class="set-row">
+        <div>
+          <div class="lbl">You have 2 active sessions</div>
+          <div class="sub">Windows · Chrome — this device, and 1 other</div>
+        </div>
+        <button class="btn btn-outline btn-sm">End other sessions</button>
+      </div>
+    </div>
+
+    <div class="settings-panel clip-sm">
+      <h3>Authorization</h3>
+      <div class="set-row">
+        <div>
+          <div class="lbl">Steam Guard</div>
+          <div class="sub">Required to confirm trades and withdrawals</div>
+        </div>
+        <span class="status-ok"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--green)"></span> Active</span>
+      </div>
+      <div class="set-row">
+        <div>
+          <div class="lbl">Two-factor authentication</div>
+          <div class="sub">Adds a login code on top of your Steam session</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="status-off"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span> Not active</span>
+          <button class="btn btn-primary btn-sm">Activate</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-panel clip-sm">
+      <h3>Trade URL</h3>
+      <p style="font-size:12.5px; color:var(--text-faint); margin-bottom:10px;">Needed so buyers can send you a Steam trade offer directly.</p>
+      <div class="trade-url-row">
+        <input type="text" value="https://steamcommunity.com/tradeoffer/new/?partner=…" id="tradeUrlInput">
+        <button class="btn btn-primary" id="saveTradeUrl">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Strike Mart. Not affiliated with Valve Corp or Steam.</span>
+      <span class="pay-note">Prototype build · mock data only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const me = await checkAuth();
+  if(me && me.loggedIn){
+    document.getElementById('profName').textContent = me.name;
+    document.getElementById('profSub').textContent = 'Steam ID ' + me.steamId;
+    if(me.avatar) document.getElementById('profAvatar').style.background = `url(${me.avatar}) center/cover`;
+  }
+});
+document.getElementById('saveTradeUrl').addEventListener('click', ()=> toast('Trade URL saved.'));
+</script>
+</body>
+</html>

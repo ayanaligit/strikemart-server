@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell an Item — Strike Mart</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff7a30" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#ff7a30"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="#ff7a30" stroke-width="1.6"/></svg>
+      <span class="word">STRIKE<span> MART</span></span>
+    </a>
+    <button class="mobile-toggle icon-btn" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="market.html">Marketplace</a>
+      <a href="market.html#auctions">Auctions</a>
+      <a href="sell.html" class="active">Sell</a>
+      <a href="chat.html">Chat</a>
+    </div>
+    <div class="nav-right">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search inventory…">
+      </div>
+      <span data-nav-auth="no-sell"></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Sell an item</div>
+    <h1>Create a listing</h1>
+  </div>
+</div>
+
+<div class="wrap sell-layout">
+  <div>
+    <div class="inv-tabs">
+      <div class="inv-tab active">CS2 Inventory (12)</div>
+      <div class="inv-tab">Steam (0)</div>
+      <div class="inv-tab">PUBG (0)</div>
+    </div>
+    <div class="inv-toolbar">
+      <input class="select" placeholder="Filter by name…" style="flex:1;">
+      <select class="select"><option>Sort: Price high–low</option><option>Sort: Price low–high</option><option>Sort: Recently acquired</option></select>
+    </div>
+    <div class="inv-grid" id="invGrid"></div>
+  </div>
+
+  <form class="listing-preview clip-sm" id="sellForm">
+    <div class="prev-thumb clip-sm">
+      <div class="thumb" id="prevThumb"></div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px; color:var(--text-faint);" id="prevWep">Weapon · Exterior</div>
+      <div style="font-size:15px; font-weight:700;" id="prevName">Select an item</div>
+    </div>
+
+    <div class="mode-toggle" id="modeToggle">
+      <button type="button" class="active" data-mode="instant">Instant Sale</button>
+      <button type="button" data-mode="auction">Auction</button>
+    </div>
+
+    <div class="form-field">
+      <label>Price (USD)</label>
+      <input type="number" step="0.01" id="priceInput">
+    </div>
+
+    <div class="form-field mode-only" data-mode="auction" style="display:none;">
+      <label>Auction duration</label>
+      <select>
+        <option>12 hours</option>
+        <option>24 hours</option>
+        <option>3 days</option>
+        <option>7 days</option>
+      </select>
+    </div>
+
+    <div class="form-field mode-only" data-mode="auction" style="display:none;">
+      <label>Starting bid (USD)</label>
+      <input type="number" step="0.01" placeholder="e.g. 50.00">
+    </div>
+
+    <div style="border-top:1px solid var(--border-soft); padding-top:10px; margin-top:6px;">
+      <div class="fee-line"><span>Marketplace fee</span><span>5%</span></div>
+      <div class="fee-line"><span>You'll receive</span><span id="youGet">$0.00</span></div>
+      <div class="fee-line total"><span>Estimated payout</span><span id="feeTotal">$0.00</span></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top:16px;">Publish Listing</button>
+    <p style="font-size:11px; color:var(--text-faint); margin-top:10px; text-align:center;">You'll confirm a Steam trade once the item sells.</p>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2026 Strike Mart. Not affiliated with Valve Corp or Steam.</span>
+      <span class="pay-note">Prototype build · mock data only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

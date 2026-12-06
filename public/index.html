@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strike Mart — Buy, Sell &amp; Bid on CS2 Skins</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff7a30" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#ff7a30"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="#ff7a30" stroke-width="1.6"/></svg>
+      <span class="word">STRIKE<span> MART</span></span>
+    </a>
+    <button class="mobile-toggle icon-btn" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="market.html" class="active">Marketplace</a>
+      <a href="market.html#auctions">Auctions</a>
+      <a href="sell.html">Sell</a>
+      <a href="chat.html">Chat</a>
+    </div>
+    <div class="nav-right">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search skins, cases, knives…">
+      </div>
+      <span data-nav-auth>
+        <a href="/auth/steam" class="btn btn-steam">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path fill="#66c0f4" d="M12 2C6.6 2 2.2 6.1 1.7 11.3l5.6 2.3a2.9 2.9 0 0 1 1.7-.5l2.5-3.6v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.5 2.5a2.9 2.9 0 0 1-5.7.7l-4-1.6C3.4 19 7.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2Z"/></svg>
+          Sign in with Steam
+        </a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow-tag"><span class="dot"></span> 40,000+ items traded this month</span>
+      <h1>Your loadout is<br>worth more <em>here</em>.</h1>
+      <p class="lead">Buy, sell and bid on CS2 skins with instant Steam inventory sync, live auctions, and a built-in chat to close every deal without leaving the site.</p>
+      <div class="hero-actions">
+        <a href="/auth/steam" class="btn btn-steam btn-lg" style="padding:13px 22px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path fill="#66c0f4" d="M12 2C6.6 2 2.2 6.1 1.7 11.3l5.6 2.3a2.9 2.9 0 0 1 1.7-.5l2.5-3.6v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.5 2.5a2.9 2.9 0 0 1-5.7.7l-4-1.6C3.4 19 7.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2Z"/></svg>
+          Connect Steam &amp; Start Trading
+        </a>
+        <a href="market.html" class="btn btn-outline" style="padding:13px 22px;">Browse Marketplace</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>212,480</b><span>Listings live</span></div>
+        <div class="stat"><b>$3.8M</b><span>Traded this month</span></div>
+        <div class="stat"><b>4.9/5</b><span>Trustpilot rating</span></div>
+      </div>
+    </div>
+
+    <div class="slot clip">
+      <div class="slot-head">
+        <h3>Case Break — free daily spin</h3>
+        <span class="tag">Demo</span>
+      </div>
+      <div class="reel-viewport">
+        <div class="reel-pointer"></div>
+        <div class="reel-track" id="reelTrack"></div>
+      </div>
+      <div class="slot-foot">
+        <span class="odds" id="slotResult">Spin to reveal an item from today's drop pool.</span>
+        <button class="btn btn-primary" id="spinBtn">Spin</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stat-strip wrap" style="border-left:1px solid var(--border); border-right:1px solid var(--border);">
+  <div class="cell"><b>5%</b><span>Flat marketplace fee</span></div>
+  <div class="cell"><b>&lt; 2 min</b><span>Average payout time</span></div>
+  <div class="cell"><b>24/7</b><span>Live chat with buyers</span></div>
+  <div class="cell"><b>60+</b><span>Withdrawal methods</span></div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">TRENDING NOW</span>
+        <h2>Popular listings today</h2>
+      </div>
+      <a href="market.html" class="btn btn-outline btn-sm">View all</a>
+    </div>
+    <div class="grid" data-item-grid="trending"></div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg-raised); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">HOW IT WORKS</span>
+        <h2>From inventory to cash in three steps</h2>
+      </div>
+    </div>
+    <div class="grid cols-3">
+      <div class="item-card clip-sm" style="padding:22px;">
+        <div style="font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--orange);font-weight:700;margin-bottom:10px;">01</div>
+        <h3 style="font-size:17px;margin-bottom:8px;">Connect your Steam account</h3>
+        <p style="color:var(--text-dim);font-size:13px;">Sign in securely and we sync your CS2 inventory automatically — nothing leaves Steam until you list it.</p>
+      </div>
+      <div class="item-card clip-sm" style="padding:22px;">
+        <div style="font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--orange);font-weight:700;margin-bottom:10px;">02</div>
+        <h3 style="font-size:17px;margin-bottom:8px;">List instantly or start an auction</h3>
+        <p style="color:var(--text-dim);font-size:13px;">Set a fixed price for an instant sale, or open bidding and let buyers compete for your rarest pieces.</p>
+      </div>
+      <div class="item-card clip-sm" style="padding:22px;">
+        <div style="font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--orange);font-weight:700;margin-bottom:10px;">03</div>
+        <h3 style="font-size:17px;margin-bottom:8px;">Chat, trade &amp; get paid</h3>
+        <p style="color:var(--text-dim);font-size:13px;">Message buyers directly, confirm the Steam trade, and cash out to your bank, card or crypto wallet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="auctions">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">LIVE AUCTIONS</span>
+        <h2>Bidding closes soon</h2>
+      </div>
+      <a href="market.html#auctions" class="btn btn-outline btn-sm">View all auctions</a>
+    </div>
+    <div class="grid" data-item-grid="auctions"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:12px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff7a30" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#ff7a30"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="#ff7a30" stroke-width="1.6"/></svg>
+          <span class="word">STRIKE<span> MART</span></span>
+        </a>
+        <p style="color:var(--text-faint); font-size:12.5px; max-width:260px;">A CS2 skin marketplace with live auctions, instant listings and built-in buyer chat.</p>
+      </div>
+      <div>
+        <h4>Marketplace</h4>
+        <ul><li><a href="market.html">Browse skins</a></li><li><a href="market.html#auctions">Auctions</a></li><li><a href="sell.html">Sell an item</a></li></ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul><li><a href="profile.html">Dashboard</a></li><li><a href="chat.html">Messages</a></li><li><a href="security.html">Security</a></li></ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul><li><a href="#">Help center</a></li><li><a href="#">Fees &amp; payouts</a></li><li><a href="#">Contact us</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Strike Mart. Not affiliated with Valve Corp or Steam.</span>
+      <span class="pay-note">Prototype build · mock data only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
